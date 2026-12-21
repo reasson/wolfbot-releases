@@ -9,6 +9,8 @@
 <meta property="og:title" content="WolfBOT – download and install">
 <meta property="og:description" content="Copies Telegram trading signals into MetaTrader 5. Windows setup and every install step, start to finish.">
 <meta property="og:url" content="https://reasson.github.io/wolfbot-releases/">
+<link rel="alternate" hreflang="en" href="https://reasson.github.io/wolfbot-releases/">
+<link rel="alternate" hreflang="mk" href="https://reasson.github.io/wolfbot-releases/mk.html">
 <meta property="og:image" content="https://reasson.github.io/wolfbot-releases/wolfbot.png">
 <meta name="theme-color" content="#141b2d">
 <link rel="icon" type="image/png" href="wolfbot.png">
@@ -19,7 +21,11 @@
 html{scroll-behavior:smooth}
 body{margin:0;font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--text);background:var(--bg)}
 a{color:#1a56b0}
-.hero{background:var(--navy);color:#fff;text-align:center;padding:40px 20px 44px}
+.hero{background:var(--navy);color:#fff;text-align:center;padding:40px 20px 44px;position:relative}
+.langs{position:absolute;top:14px;right:18px;font-size:14px;color:#8d97ab}
+.langs b{color:var(--gold)}
+.langs a{color:#dfe4ee;text-decoration:none;border-bottom:1px dotted #8d97ab}
+.langs a:hover{color:#fff}
 .hero img{width:104px;height:104px}
 .hero h1{margin:8px 0 0;font-size:42px;line-height:1.1;color:var(--gold);letter-spacing:.5px}
 .hero .by{margin:4px 0 14px;color:var(--gold);font-style:italic;font-size:15px}
@@ -85,6 +91,7 @@ footer a{color:var(--gold)}
 <body>
 
 <header class="hero">
+  <nav class="langs" aria-label="Language"><b>English</b> · <a href="mk.html" lang="mk" hreflang="mk">Македонски</a></nav>
   <img src="wolfbot.png" alt="WolfBOT wolf logo">
   <h1>WolfBOT</h1>
   <p class="by">Developed by Reasson</p>
@@ -113,6 +120,7 @@ footer a{color:var(--gold)}
       <li><b>Info panel on the MT5 chart:</b> bot status, the last signal, waiting orders, open and past trades, today's and this week's results.</li>
       <li><b>Install code:</b> each install needs a code from the developer; it works once, only on the PC that asked for it.</li>
       <li><b>One-click updates:</b> when a new version is out, WolfBOT says so and its settings window gets an <span class="ui">Update</span> button.</li>
+      <li><b>English / Македонски:</b> the setup, the wizard, the WolfBOT window, its settings and the MT5 panel speak both. Switch at the top of any window.</li>
     </ul>
   </div>
   <p class="warn"><b>Trading carries risk.</b> WolfBOT copies the channel's signals; it does not judge them. Start with a <b>demo</b>
@@ -212,7 +220,8 @@ footer a{color:var(--gold)}
   <h2><span class="num">4</span>Install</h2>
   <ol>
     <li>Open the setup again (step&nbsp;2) and type the <b>install code</b>.</li>
-    <li>Keep the folder it suggests and the tick for desktop and Start menu icons. No admin rights are needed.</li>
+    <li>Keep the folder it suggests and the tick for desktop and Start menu icons. No admin rights are needed.
+      (<b>English | Македонски</b> at the top switches the language; WolfBOT keeps your choice.)</li>
     <li>Click <span class="ui go">Install</span>. When it says <b>WolfBOT is installed</b>, click <span class="ui go">Start the setup wizard</span>.</li>
   </ol>
   <p>The wizard connects <b>your</b> Telegram (step&nbsp;5) and <b>your</b> MetaTrader&nbsp;5 (step&nbsp;6). You can open it again any time:
@@ -261,7 +270,9 @@ footer a{color:var(--gold)}
     <li>Drag <b>WolfBOTPanel</b> onto the chart and click <span class="ui go">OK</span>.</li>
   </ol>
   <p>The panel shows whether the bot is running and taking signals, the last signal and what the bot did with it, waiting orders,
-    open and past trades, and today's and this week's results. It never trades. Click its title bar to fold it.</p>
+    open and past trades, and today's and this week's results. It never trades. Click its title bar to fold it.
+    It speaks the language chosen in WolfBOT. To fix it to one language: <span class="ui">Ctrl+I</span> (the chart's indicator list) →
+    double-click <b>WolfBOT panel</b> → <span class="ui">Inputs</span> → <span class="ui">Language</span>.</p>
 </section>
 
 <section class="card" id="s8">
@@ -305,7 +316,7 @@ footer a{color:var(--gold)}
     <tr><td>“already running in another window”</td><td>One copy is already open – use that window.</td></tr>
     <tr><td>“NOT TAKEN: … session, which is switched off”</td><td>That session is unticked in <b>WolfBOT settings</b>.</td></tr>
     <tr><td>“NOT TAKEN: posted … min ago – too old”</td><td>The bot was off when the signal came. It never enters late.</td></tr>
-    <tr><td>“licence OFF”</td><td>The developer switched your licence off: no new signals are taken (open trades are still managed). Ask the developer.</td></tr>
+    <tr><td>“Your WolfBOT licence is switched off”</td><td>The developer switched your licence off, so WolfBOT stopped. Trades already open stay in MT5 with their SL and TP. Ask the developer – once it is switched on again, WolfBOT starts normally.</td></tr>
     <tr><td>MT5 refuses orders (“AutoTrading disabled”)</td><td>Click <b>Algo Trading</b> in MT5 so that it turns green.</td></tr>
     <tr><td>Telegram login stopped working</td><td>Start menu → <b>WolfBOT setup wizard</b>, and log in again.</td></tr>
     <tr><td>Use another Telegram account</td><td>Setup wizard → Telegram login → <b>Use another Telegram account</b>.</td></tr>
@@ -317,7 +328,7 @@ footer a{color:var(--gold)}
 
 <footer>
   <p><b style="color:var(--gold)">WolfBOT</b> · Developed by Reasson ·
-    <a href="https://github.com/reasson/wolfbot-releases/releases">All versions</a></p>
+    <a href="https://github.com/reasson/wolfbot-releases/releases">All versions</a> · <a href="mk.html" lang="mk">Македонски</a></p>
   <p>WolfBOT is an independent program, not affiliated with the channel WOLF PLATINUM ROOM, Telegram or MetaQuotes.</p>
 </footer>
 

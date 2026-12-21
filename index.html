@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WolfBOT – download and install</title>
+<meta name="description" content="WolfBOT copies the signals of the Telegram channel WOLF PLATINUM ROOM into MetaTrader 5. Download the Windows setup and follow every install step: install code, Telegram, MetaTrader 5, info panel, going live and updates.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WolfBOT – download and install">
+<meta property="og:description" content="Copies Telegram trading signals into MetaTrader 5. Windows setup and every install step, start to finish.">
+<meta property="og:url" content="https://reasson.github.io/wolfbot-releases/">
+<meta property="og:image" content="https://reasson.github.io/wolfbot-releases/wolfbot.png">
+<meta name="theme-color" content="#141b2d">
+<link rel="icon" type="image/png" href="wolfbot.png">
+<style>
+:root{--navy:#141b2d;--navy2:#1f2a44;--gold:#f2b705;--gold-d:#d39e00;--bg:#f4f5f8;--card:#fff;--line:#e2e6ee;
+  --text:#1b2233;--muted:#5d6678;--ok:#2e7d32;--warn:#9a4a00;--blue:#1f5fbf}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--text);background:var(--bg)}
+a{color:#1a56b0}
+.hero{background:var(--navy);color:#fff;text-align:center;padding:40px 20px 44px}
+.hero img{width:104px;height:104px}
+.hero h1{margin:8px 0 0;font-size:42px;line-height:1.1;color:var(--gold);letter-spacing:.5px}
+.hero .by{margin:4px 0 14px;color:var(--gold);font-style:italic;font-size:15px}
+.hero .tag{max-width:640px;margin:0 auto 26px;font-size:19px;color:#dfe4ee}
+.dl{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;font-size:21px;padding:16px 30px;
+  border-radius:12px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.dl:hover,.dl:focus{background:#ffc928}
+.dl span{display:block;font-size:13px;font-weight:600;opacity:.8}
+.hero .meta{margin:14px auto 0;max-width:560px;font-size:14px;color:#b9c1d1}
+main{max-width:880px;margin:0 auto;padding:0 18px 50px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin:22px 0}
+.card.first{margin-top:-22px;position:relative}
+h2{font-size:24px;line-height:1.25;margin:0 0 10px;display:flex;align-items:center;gap:12px}
+h3{font-size:18px;margin:18px 0 6px}
+.num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--gold);display:inline-flex;
+  align-items:center;justify-content:center;font-size:18px;font-weight:700}
+ol,ul{padding-left:24px;margin:8px 0}
+li{margin:5px 0}
+.ui{display:inline-block;border:1px solid #c5cbd6;background:#f6f7fa;border-radius:6px;padding:0 7px;font-weight:600;
+  white-space:nowrap;line-height:1.55}
+.ui.go{border-color:var(--gold-d);background:#fff4cc}
+code{background:#eef0f4;border-radius:5px;padding:1px 6px;font-size:15px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;padding:5px 12px;border:1px solid var(--line);border-radius:20px;background:#fafbfd;
+  text-decoration:none;color:var(--text);font-size:15px}
+.toc a:hover{border-color:var(--gold-d)}
+.note,.warn{border-radius:10px;padding:12px 16px;margin:14px 0}
+.note{background:#eef4ff;border:1px solid #cddcf7}
+.warn{background:#fff6e5;border:1px solid #f3d9a6;color:#4a3000}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px}
+.grid ul{margin:0}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.card{padding:18px}.hero h1{font-size:34px}h2{font-size:21px}
+  .flow{flex-direction:column;align-items:flex-start}.arrow{transform:rotate(90deg);margin-left:24px}}
+/* simplified drawings of what the browser and Windows show */
+figure.mock{margin:14px 0 6px;padding:16px;border:1px dashed #cfd5df;border-radius:12px;background:#fafbfd}
+figure.mock figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.arrow{font-size:24px;color:var(--gold-d);font-weight:700}
+.box{background:#fff;border:1px solid #cfd4dd;border-radius:8px;box-shadow:0 3px 10px rgba(20,27,45,.12);padding:12px 14px;
+  font-size:14px;line-height:1.45;max-width:240px}
+.box .t{font-weight:600}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.b{border:1px solid #c5cbd6;border-radius:5px;padding:3px 12px;background:#f5f6f8;font-size:13px}
+.hl{outline:3px solid var(--gold);outline-offset:2px;border-radius:5px;font-weight:700}
+.menu{padding:6px 0;min-width:150px}
+.menu div{padding:4px 14px}
+.ss{background:var(--blue);color:#fff;border-radius:6px;padding:16px 18px;max-width:330px;font-size:14px;line-height:1.45}
+.ss .t{font-size:20px;font-weight:600;margin-bottom:8px}
+.ss .lnk{text-decoration:underline}
+.ss .b{background:#e8eef9;color:#0b2a5c;border-color:#c9d6ee}
+.setupwin{max-width:330px;font-size:14px;border:1px solid #cfd4dd;border-radius:8px;overflow:hidden;background:#fff;
+  box-shadow:0 3px 10px rgba(20,27,45,.12)}
+.setupwin .top{background:var(--navy);color:var(--gold);padding:8px 12px;font-weight:700}
+.setupwin .in{padding:10px 12px}
+.field{border:1px solid #c5cbd6;border-radius:4px;padding:2px 8px;color:#7a8394;margin:3px 0 8px;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+th{background:#f6f7fa}
+footer{background:var(--navy);color:#b9c1d1;text-align:center;font-size:14px;padding:26px 18px}
+footer a{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="wolfbot.png" alt="WolfBOT wolf logo">
+  <h1>WolfBOT</h1>
+  <p class="by">Developed by Reasson</p>
+  <p class="tag">Copies the trading signals of the Telegram channel <b>WOLF PLATINUM ROOM</b> into your MetaTrader&nbsp;5 as soon as they are posted.</p>
+  <a class="dl" href="https://github.com/reasson/wolfbot-releases/releases/latest/download/WolfBOTSetup.exe">
+    ⬇ Download WolfBOT for Windows<span>WolfBOTSetup.exe · Windows 10 / 11 · about 50 MB</span></a>
+  <p class="meta">You need an <b>install code</b> from the person who sent you this page – the setup asks for one (step&nbsp;3).
+    Your browser and Windows will warn you about the download: that is normal for a new program. Steps&nbsp;1–2 show what to click.</p>
+</header>
+
+<main>
+
+<section class="card first">
+  <h2>What WolfBOT does</h2>
+  <p>WolfBOT runs on your Windows PC next to MetaTrader&nbsp;5. With <b>your own</b> Telegram account it reads every post of the
+    channel, and when a signal comes in it places the orders in <b>your own</b> MetaTrader&nbsp;5 account – entry, stop loss and
+    take-profits – and follows the channel's later posts for that signal.</p>
+  <div class="grid">
+    <ul>
+      <li><b>Your accounts only.</b> The setup contains nobody's account; you connect your Telegram and your MetaTrader&nbsp;5.</li>
+      <li><b>Starts in dry run.</b> It shows what it <i>would</i> trade and places nothing until you switch it to live.</li>
+      <li><b>Settings window:</b> lot size, which take-profits to trade, second entry, stop loss to entry after TP1, close all at TP2,
+        markets and sessions (Asia, London, New York).</li>
+    </ul>
+    <ul>
+      <li><b>Info panel on the MT5 chart:</b> bot status, the last signal, waiting orders, open and past trades, today's and this week's results.</li>
+      <li><b>Install code:</b> each install needs a code from the developer; it works once, only on the PC that asked for it.</li>
+      <li><b>One-click updates:</b> when a new version is out, WolfBOT says so and its settings window gets an <span class="ui">Update</span> button.</li>
+    </ul>
+  </div>
+  <p class="warn"><b>Trading carries risk.</b> WolfBOT copies the channel's signals; it does not judge them. Start with a <b>demo</b>
+    account, and only switch to live when you have watched it and decided for yourself.</p>
+  <ul class="toc">
+    <li><a href="#need">What you need</a></li><li><a href="#s1">1 Download</a></li><li><a href="#s2">2 Open</a></li>
+    <li><a href="#s3">3 Install code</a></li><li><a href="#s4">4 Install</a></li><li><a href="#s5">5 Telegram</a></li>
+    <li><a href="#s6">6 MetaTrader 5</a></li><li><a href="#s7">7 Info panel</a></li><li><a href="#s8">8 Go live</a></li>
+    <li><a href="#daily">Every day</a></li><li><a href="#update">Updates</a></li><li><a href="#help">Problems</a></li>
+  </ul>
+</section>
+
+<section class="card" id="need">
+  <h2>What you need</h2>
+  <ul>
+    <li>A <b>Windows 10 or 11</b> PC that stays on – the bot only works while the PC is awake.</li>
+    <li><b>Your own Telegram account</b> that is already a member of the channel WOLF PLATINUM ROOM.</li>
+    <li><b>MetaTrader 5</b> with your trading account – start with a <b>demo</b> account. No MT5 yet? The setup can download it for you (step&nbsp;6).</li>
+    <li>An <b>install code</b> from the developer – you ask for it inside the setup (step&nbsp;3).</li>
+  </ul>
+  <h3>Prepare the PC (once)</h3>
+  <ol>
+    <li>Stop the PC from sleeping: <span class="ui">Settings</span> → <span class="ui">System</span> → <span class="ui">Power &amp; battery</span> →
+      <span class="ui">Screen and sleep</span> → “When plugged in, put my device to sleep after”: <span class="ui go">Never</span>.</li>
+    <li>If you already have MetaTrader 5: open it, log in (<span class="ui">File → Login to Trade Account</span>), click
+      <span class="ui go">Algo Trading</span> in the toolbar so that it turns <b>green</b>, and open a gold chart (XAUUSD, or your broker's name for it, like GOLD or XAUUSDm).</li>
+  </ol>
+</section>
+
+<section class="card" id="s1">
+  <h2><span class="num">1</span>Download the setup</h2>
+  <p>Click <a href="https://github.com/reasson/wolfbot-releases/releases/latest/download/WolfBOTSetup.exe">Download WolfBOT for Windows</a>.
+    Because WolfBOT is new, the browser says the file “isn't commonly downloaded”. Keep it:</p>
+  <h3>Microsoft Edge</h3>
+  <figure class="mock">
+    <div class="flow">
+      <div class="box"><div class="t">⚠ WolfBOTSetup.exe isn't commonly downloaded. Make sure you trust WolfBOTSetup.exe before you open it.</div>
+        <div class="btns"><span class="b">🗑</span><span class="b hl">⋯</span></div></div>
+      <span class="arrow">→</span>
+      <div class="box menu"><div>Delete</div><div class="hl">Keep</div><div>Copy download link</div></div>
+      <span class="arrow">→</span>
+      <div class="box"><div class="t">Make sure you trust WolfBOTSetup.exe before you open it</div>
+        <div class="btns"><span class="b hl">Show more ⌄</span></div>
+        <div class="btns"><span class="b hl">Keep anyway</span></div></div>
+    </div>
+    <figcaption>What you'll see (simplified). Click <b>⋯</b> next to the download → <b>Keep</b> → <b>Show more</b> → <b>Keep anyway</b>.</figcaption>
+  </figure>
+  <h3>Google Chrome</h3>
+  <p>Open the downloads (the ⬇ arrow at the top right). If it says the file isn't commonly downloaded, click <span class="ui go">Keep</span>
+    (or <span class="ui">⋯</span> → <span class="ui go">Keep</span>).</p>
+  <p class="note">If the download stops with “Couldn't download – Network issue”, click <span class="ui go">Retry</span> in the downloads list:
+    the browser carries on where it stopped.</p>
+</section>
+
+<section class="card" id="s2">
+  <h2><span class="num">2</span>Open the setup</h2>
+  <p>Open <b>WolfBOTSetup.exe</b> (in the browser's downloads, or in your <b>Downloads</b> folder). Windows asks once more:</p>
+  <figure class="mock">
+    <div class="flow">
+      <div class="ss"><div class="t">Windows protected your PC</div>
+        Microsoft Defender SmartScreen prevented an unrecognized app from starting.<br><br>
+        <span class="lnk hl">More info</span><div class="btns"><span class="b">Don't run</span></div></div>
+      <span class="arrow">→</span>
+      <div class="ss"><div class="t">Windows protected your PC</div>
+        App: WolfBOTSetup.exe<br>Publisher: Unknown publisher
+        <div class="btns"><span class="b hl">Run anyway</span><span class="b">Don't run</span></div></div>
+    </div>
+    <figcaption>What you'll see (simplified). Click <b>More info</b>, then <b>Run anyway</b>.</figcaption>
+  </figure>
+  <p>If your antivirus asks about WolfBOTSetup.exe, allow it.</p>
+  <p class="note"><b>Why the warnings?</b> Windows warns about every new program that isn't signed with a paid code-signing
+    certificate and hasn't been downloaded by many people yet. The setup checks itself and installs nothing without an install
+    code that the developer approved for your PC.</p>
+</section>
+
+<section class="card" id="s3">
+  <h2><span class="num">3</span>Ask for your install code</h2>
+  <figure class="mock">
+    <div class="setupwin"><div class="top">WolfBOT</div><div class="in">
+      Install code<div class="field">(empty)</div>
+      No code yet? Ask the developer for one<br>
+      Your name<div class="field">Your name</div>
+      Phone or Telegram (optional)<div class="field">+389 70 123 456</div>
+      <div class="btns"><span class="b hl">Request a code</span></div></div></div>
+    <figcaption>The setup window (simplified).</figcaption>
+  </figure>
+  <ol>
+    <li>Type <b>your name</b> and, if you like, a phone number or your Telegram username.</li>
+    <li>Click <span class="ui go">Request a code</span>. The setup says the request was sent to the developer.</li>
+    <li>Let the person who sent you this page know that you asked. You get a code like <code>QCPU-NQFK-2LBK</code>.
+      You can close the setup meanwhile.</li>
+  </ol>
+  <p>The code works <b>once</b>, only on <b>the PC that asked for it</b>, for <b>7 days</b>.</p>
+</section>
+
+<section class="card" id="s4">
+  <h2><span class="num">4</span>Install</h2>
+  <ol>
+    <li>Open the setup again (step&nbsp;2) and type the <b>install code</b>.</li>
+    <li>Keep the folder it suggests and the tick for desktop and Start menu icons. No admin rights are needed.</li>
+    <li>Click <span class="ui go">Install</span>. When it says <b>WolfBOT is installed</b>, click <span class="ui go">Start the setup wizard</span>.</li>
+  </ol>
+  <p>The wizard connects <b>your</b> Telegram (step&nbsp;5) and <b>your</b> MetaTrader&nbsp;5 (step&nbsp;6). You can open it again any time:
+    Start menu → <b>WolfBOT setup wizard</b>.</p>
+</section>
+
+<section class="card" id="s5">
+  <h2><span class="num">5</span>Setup wizard: Telegram</h2>
+  <h3>Telegram keys (once)</h3>
+  <ol>
+    <li>Click <span class="ui go">Open my.telegram.org</span> and log in with <b>your</b> phone number. The login code arrives in your Telegram app.</li>
+    <li>Click <span class="ui">API development tools</span>. If it asks you to create an app: title <code>WolfBOT</code>, short name <code>wolfbot</code>, platform <b>Desktop</b>.</li>
+    <li>Copy <b>App api_id</b> and <b>App api_hash</b> into the wizard.</li>
+  </ol>
+  <h3>Telegram login</h3>
+  <ol>
+    <li>Type your phone number with the country code and click <span class="ui go">Send code</span>.</li>
+    <li>Type the code from your <b>Telegram app</b> (it does not come by SMS) and click <span class="ui go">Log in</span>.</li>
+    <li>If your account has two-step verification, the wizard also asks for that password.</li>
+    <li>The wizard must say <b>Found “WOLF PLATINUM ROOM” in your chats</b>. If it doesn't, join the channel with this account and click <span class="ui">Check</span>.</li>
+  </ol>
+  <p class="note">The keys and the login stay on your PC. Never give them, or your Telegram login code, to anyone.</p>
+</section>
+
+<section class="card" id="s6">
+  <h2><span class="num">6</span>Setup wizard: MetaTrader 5</h2>
+  <ol>
+    <li>No MetaTrader 5 on the PC? Click <span class="ui go">Download and install MetaTrader 5</span>, answer <span class="ui">Yes</span> to Windows
+      and finish the MT5 installer. MT5 opens by itself. (Your broker's own MetaTrader 5 works too.)</li>
+    <li>In MT5, log in: <span class="ui">File → Login to Trade Account</span> – type your broker's name to find its server. Start with a <b>demo</b> account.</li>
+    <li>Click <span class="ui go">Algo Trading</span> in the MT5 toolbar so that it turns <b>green</b>. Without it, MT5 refuses the bot's orders.</li>
+    <li>Back in the wizard, pick your MT5 and click <span class="ui go">Check MT5</span>. It should show your account,
+      <b>Algo Trading: ON</b> and <b>hedging account</b>.</li>
+    <li>Leave <span class="ui">Install the WolfBOT info panel into this MT5</span> ticked.</li>
+    <li>Leave <span class="ui">Start WolfBOT now</span> ticked and click <span class="ui go">Finish</span>. The wizard closes and the <b>WolfBOT</b> window opens.</li>
+  </ol>
+  <p>The WolfBOT window shows that it is listening to the channel, in mode <b>DRY_RUN</b>. <b>Keep that window open</b> – closing it stops the bot.
+    Next time, start it with the <b>WolfBOT</b> icon on the desktop.</p>
+</section>
+
+<section class="card" id="s7">
+  <h2><span class="num">7</span>Info panel on the chart</h2>
+  <ol>
+    <li>In MT5, open a gold chart (XAUUSD or your broker's name for it).</li>
+    <li>Open the <b>Navigator</b> (<span class="ui">Ctrl+N</span>) → <span class="ui">Indicators</span> → <span class="ui">WolfBOT</span>.</li>
+    <li>Drag <b>WolfBOTPanel</b> onto the chart and click <span class="ui go">OK</span>.</li>
+  </ol>
+  <p>The panel shows whether the bot is running and taking signals, the last signal and what the bot did with it, waiting orders,
+    open and past trades, and today's and this week's results. It never trades. Click its title bar to fold it.</p>
+</section>
+
+<section class="card" id="s8">
+  <h2><span class="num">8</span>Go live – your decision</h2>
+  <ol>
+    <li>Watch a few signals in dry run, in the WolfBOT window and on the panel.</li>
+    <li>Open <b>WolfBOT settings</b> from the desktop: choose your lots, which take-profits to trade, second entry, markets and sessions.</li>
+    <li>Only when you are happy: choose <span class="ui go">LIVE</span> and click <span class="ui go">Save</span>. The running bot switches within 2 seconds.</li>
+  </ol>
+  <p class="warn">Live means real orders with real money in the MT5 account you logged in to. You can go back to dry run the same way at any time.</p>
+</section>
+
+<section class="card" id="daily">
+  <h2>Every day</h2>
+  <ul>
+    <li>The PC is on and awake.</li>
+    <li>MT5 is open, logged in, and <b>Algo Trading</b> is green.</li>
+    <li>The <b>WolfBOT</b> window is open, and the panel says <b>RUNNING</b>.</li>
+    <li>Run <b>only one</b> WolfBOT per MT5 account – a second copy would take every signal twice.</li>
+  </ul>
+</section>
+
+<section class="card" id="update">
+  <h2>Updates</h2>
+  <p>When a new version is out, the WolfBOT window and the MT5 panel say <b>UPDATE available</b>, and <b>WolfBOT settings</b> shows a yellow bar:</p>
+  <ol>
+    <li>Close the <b>WolfBOT</b> window (your open trades stay in MT5; the bot manages them again after the update).</li>
+    <li>In <b>WolfBOT settings</b>, click <span class="ui go">Update</span>. It downloads the new setup and checks that it really comes from the developer.</li>
+    <li>In the setup, click <span class="ui go">Install</span> (no code needed – your licence carries over), then <span class="ui go">Start WolfBOT</span>.</li>
+  </ol>
+  <p>Your settings, Telegram login and trade list are kept.</p>
+</section>
+
+<section class="card" id="help">
+  <h2>If something is wrong</h2>
+  <table>
+    <tr><th>You see</th><th>Do this</th></tr>
+    <tr><td>The setup: “The licence server could not be reached”</td><td>Check the internet connection and try again. If it keeps happening, send the developer the text in brackets under the message.</td></tr>
+    <tr><td>The setup: the code is refused</td><td>Each code works once, on the PC that asked, for 7 days. Ask the developer for a new one.</td></tr>
+    <tr><td>Panel: <b>NOT RUNNING</b></td><td>Start the bot with the <b>WolfBOT</b> icon on the desktop.</td></tr>
+    <tr><td>“already running in another window”</td><td>One copy is already open – use that window.</td></tr>
+    <tr><td>“NOT TAKEN: … session, which is switched off”</td><td>That session is unticked in <b>WolfBOT settings</b>.</td></tr>
+    <tr><td>“NOT TAKEN: posted … min ago – too old”</td><td>The bot was off when the signal came. It never enters late.</td></tr>
+    <tr><td>“licence OFF”</td><td>The developer switched your licence off: no new signals are taken (open trades are still managed). Ask the developer.</td></tr>
+    <tr><td>MT5 refuses orders (“AutoTrading disabled”)</td><td>Click <b>Algo Trading</b> in MT5 so that it turns green.</td></tr>
+    <tr><td>Telegram login stopped working</td><td>Start menu → <b>WolfBOT setup wizard</b>, and log in again.</td></tr>
+    <tr><td>Use another Telegram account</td><td>Setup wizard → Telegram login → <b>Use another Telegram account</b>.</td></tr>
+    <tr><td>Remove WolfBOT</td><td>Start menu → WolfBOT → <b>Uninstall WolfBOT</b>.</td></tr>
+  </table>
+</section>
+
+</main>
+
+<footer>
+  <p><b style="color:var(--gold)">WolfBOT</b> · Developed by Reasson ·
+    <a href="https://github.com/reasson/wolfbot-releases/releases">All versions</a></p>
+  <p>WolfBOT is an independent program, not affiliated with the channel WOLF PLATINUM ROOM, Telegram or MetaQuotes.</p>
+</footer>
+
+</body>
+</html>
